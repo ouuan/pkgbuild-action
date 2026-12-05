@@ -14,6 +14,12 @@ Use [Arch Linux Archive](https://wiki.archlinux.org/title/Arch_Linux_Archive) on
 
 Example value: `2023/03/20`
 
+### `updpkgsums`
+
+Update the checksums in the PKGBUILD with `updpkgsums` before building, and write the updated PKGBUILD back to `path`.
+
+Default: `false`
+
 ## Outputs
 
 ### `pkgfile`

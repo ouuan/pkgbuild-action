@@ -4,6 +4,7 @@ set -eo pipefail
 
 path="$1"
 archive="$2"
+updpkgsums="$3"
 
 if [[ ! -d "$path" ]]; then
     echo "::error ::Invalid path: [$path]"
@@ -35,6 +36,15 @@ cd "$HOME"
 cp -r "$abspath" .
 cd "$(basename "$abspath")"
 echo "::endgroup::"
+
+if [[ "$updpkgsums" == true ]]; then
+    echo "::group::Update checksums"
+    sudo pacman --noconfirm -S --needed pacman-contrib
+    updpkgsums
+    sudo cp PKGBUILD "$abspath"
+    sudo pacman --noconfirm -Rns pacman-contrib
+    echo "::endgroup::"
+fi
 
 echo "::group::Source PKGBUILD"
 source PKGBUILD
