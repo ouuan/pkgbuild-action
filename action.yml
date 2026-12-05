@@ -11,6 +11,10 @@ inputs:
   archive:
     description: 'Use Arch Linux Archive on the specified date.'
     required: false
+  updpkgsums:
+    description: 'Update the checksums in the PKGBUILD before building.'
+    required: false
+    default: 'false'
 
 outputs:
   pkgfile:
@@ -22,3 +26,4 @@ runs:
   args:
     - ${{ inputs.path }}
     - ${{ inputs.archive }}
+    - ${{ inputs.updpkgsums }}
